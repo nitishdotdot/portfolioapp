@@ -155,8 +155,8 @@ app.post("/buyscrip", async (req, res) => {
               const brComm = tax?.brComm as Decimal;
               const total1 =
                 data.buyprice *
-                  data.kitta *
-                  Number(brComm?.plus(sebComm).times(1 / 100)) +
+                data.kitta *
+                Number(brComm?.plus(sebComm).times(1 / 100)) +
                 data.buyprice * data.kitta;
 
               const total2 = total0.plus(total1);
@@ -193,8 +193,8 @@ app.post("/buyscrip", async (req, res) => {
           const dpCharge = tax?.dpCharge as number;
           const total1 =
             data.buyprice *
-              data.kitta *
-              Number(brComm?.plus(sebComm).times(1 / 100)) +
+            data.kitta *
+            Number(brComm?.plus(sebComm).times(1 / 100)) +
             dpCharge +
             data.buyprice * data.kitta;
           const total2 = total0.plus(total1);
@@ -229,8 +229,8 @@ app.post("/buyscrip", async (req, res) => {
         const dpCharge = tax?.dpCharge as number;
         const total =
           data.buyprice *
-            data.kitta *
-            Number(brComm?.plus(sebComm).times(1 / 100)) +
+          data.kitta *
+          Number(brComm?.plus(sebComm).times(1 / 100)) +
           dpCharge +
           data.buyprice * data.kitta;
         wacc = total / data.kitta;
@@ -308,8 +308,8 @@ app.post("/sellscrip", async (req, res) => {
               const total =
                 data.sellprice * data.kitta -
                 data.sellprice *
-                  data.kitta *
-                  Number(brComm?.plus(sebComm).times(1 / 100));
+                data.kitta *
+                Number(brComm?.plus(sebComm).times(1 / 100));
               let profit = total - Number(buyscrip!.wacc) * data.kitta;
               let day = 0;
               const cgt = await prisma.tax.findFirst({ where: { id: 1 } });
@@ -350,18 +350,18 @@ app.post("/sellscrip", async (req, res) => {
               const leftkitta = Number(buyscrip!.kitta) - data.kitta;
               leftkitta == 0
                 ? await prisma.buyscrip.deleteMany({
-                    where: { userid: (decoded as any).id, name: scripName },
-                  })
+                  where: { userid: (decoded as any).id, name: scripName },
+                })
                 : await prisma.buyscrip.update({
-                    where: {
-                      id: buyscrip?.id,
-                      userid: Number((decoded as any).id),
-                    },
-                    data: {
-                      kitta: leftkitta,
-                      total: leftkitta * Number(buyscrip!.wacc),
-                    },
-                  });
+                  where: {
+                    id: buyscrip?.id,
+                    userid: Number((decoded as any).id),
+                  },
+                  data: {
+                    kitta: leftkitta,
+                    total: leftkitta * Number(buyscrip!.wacc),
+                  },
+                });
               res.send("ok");
               return;
             }
@@ -373,8 +373,8 @@ app.post("/sellscrip", async (req, res) => {
           const total =
             data.sellprice * data.kitta -
             data.sellprice *
-              data.kitta *
-              Number(brComm?.plus(sebComm).times(1 / 100)) -
+            data.kitta *
+            Number(brComm?.plus(sebComm).times(1 / 100)) -
             dpCharge;
           let profit = total - Number(buyscrip!.wacc) * data.kitta;
           const cgt = await prisma.tax.findFirst({ where: { id: 1 } });
@@ -418,18 +418,18 @@ app.post("/sellscrip", async (req, res) => {
           const leftkitta = Number(buyscrip!.kitta) - data.kitta;
           leftkitta == 0
             ? await prisma.buyscrip.deleteMany({
-                where: { userid: (decoded as any).id, name: scripName },
-              })
+              where: { userid: (decoded as any).id, name: scripName },
+            })
             : await prisma.buyscrip.update({
-                where: {
-                  id: buyscrip?.id,
-                  userid: Number((decoded as any).id),
-                },
-                data: {
-                  kitta: leftkitta,
-                  total: leftkitta * Number(buyscrip!.wacc),
-                },
-              });
+              where: {
+                id: buyscrip?.id,
+                userid: Number((decoded as any).id),
+              },
+              data: {
+                kitta: leftkitta,
+                total: leftkitta * Number(buyscrip!.wacc),
+              },
+            });
           res.send("ok");
           return;
         }
@@ -441,8 +441,8 @@ app.post("/sellscrip", async (req, res) => {
         const total =
           data.sellprice * data.kitta -
           data.sellprice *
-            data.kitta *
-            Number(brComm?.plus(sebComm).times(1 / 100)) -
+          data.kitta *
+          Number(brComm?.plus(sebComm).times(1 / 100)) -
           dpCharge;
         const wacc = total / data.kitta;
         let profit = total - Number(buyscrip!.wacc) * data.kitta;
@@ -486,15 +486,15 @@ app.post("/sellscrip", async (req, res) => {
 
         leftkitta == 0
           ? await prisma.buyscrip.deleteMany({
-              where: { userid: (decoded as any).id, name: name },
-            })
+            where: { userid: (decoded as any).id, name: name },
+          })
           : await prisma.buyscrip.update({
-              where: { id: buyscrip?.id, userid: Number((decoded as any).id) },
-              data: {
-                kitta: leftkitta,
-                total: leftkitta * Number(buyscrip!.wacc),
-              },
-            });
+            where: { id: buyscrip?.id, userid: Number((decoded as any).id) },
+            data: {
+              kitta: leftkitta,
+              total: leftkitta * Number(buyscrip!.wacc),
+            },
+          });
         res.send("done");
       } else {
         res.status(400).send("wrong body");
@@ -546,7 +546,7 @@ app.post("/deleteuser", async (req, res) => {
     else {
       res.status(400).send("wrong-body");
     }
-  } catch (e) {}
+  } catch (e) { }
 });
 
 app.get("/user", async (req, res) => {
@@ -598,8 +598,8 @@ app.get("/user", async (req, res) => {
             const total =
               ltp * buyscrip.kitta -
               ltp *
-                buyscrip.kitta *
-                Number(brComm?.plus(sebComm).times(1 / 100)) -
+              buyscrip.kitta *
+              Number(brComm?.plus(sebComm).times(1 / 100)) -
               Number(tax?.dpCharge);
             const companyName = company_name ?? "";
             const invested = Number(buyscrip.total);
@@ -923,13 +923,12 @@ app.post("/postUserData", upload.single("image"), async (req, res) => {
         const cRes = await cloudinary.uploader.upload(`./${req.file?.path}`);
         imageUrl = cRes.secure_url;
         console.log(cRes);
+        fs.unlink(req.file!.path, (error) => {
+          console.log("error on delete:", error);
+        });
       }
     } catch (e) {
       console.log(e);
-    } finally {
-      fs.unlink(req.file!.path, (error) => {
-        console.log("error on delete:", error);
-      });
     }
     console.log(imageUrl);
     const dbresponse = await prisma.user.update({

@@ -298,6 +298,7 @@ class UserApiImpl extends UserApi {
         data: formData,
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
+      print(response);
       if (response.statusCode == 200) {
         return true;
       } else {
