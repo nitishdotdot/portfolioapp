@@ -36,7 +36,7 @@ class UserApiImpl extends UserApi {
     String? token = await localstorage.getToken();
     try {
       final response = await dio.post(
-        '${dotenv.get('BACKEND_URL')}/deleteuser',
+        '${dotenv.get('BACKEND_URL')}/delete-user',
         data: {"suggestion": suggestion, "datetime": datetime},
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
@@ -62,7 +62,7 @@ class UserApiImpl extends UserApi {
     String? token = await localstorage.getToken();
     try {
       final response = await dio.post(
-        '${dotenv.get('BACKEND_URL')}/buyscrip',
+        '${dotenv.get('BACKEND_URL')}/buy-scrip',
         options: Options(headers: {'Authorization': 'Bearer $token'}),
         data: {
           "name": name,
@@ -108,7 +108,7 @@ class UserApiImpl extends UserApi {
     String? token = await localstorage.getToken();
     try {
       final response = await dio.post(
-        '${dotenv.get('BACKEND_URL')}/sellscrip',
+        '${dotenv.get('BACKEND_URL')}/sell-scrip',
         options: Options(headers: {'Authorization': 'Bearer $token'}),
         data: {
           "name": name,
@@ -134,7 +134,7 @@ class UserApiImpl extends UserApi {
     String? token = await localstorage.getToken();
     try {
       final response = await dio.delete(
-        '${dotenv.get('BACKEND_URL')}/deletescrip',
+        '${dotenv.get('BACKEND_URL')}/delete-scrip',
         options: Options(headers: {'Authorization': 'Bearer $token'}),
         data: {"scripName": scripname},
       );
@@ -155,7 +155,7 @@ class UserApiImpl extends UserApi {
     String? token = await localstorage.getToken();
     try {
       final response = await dio.get(
-        '${dotenv.get('BACKEND_URL')}/buyscriphistory',
+        '${dotenv.get('BACKEND_URL')}/buy-scrip-history',
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
       if (response.statusCode == 200) {
@@ -178,7 +178,7 @@ class UserApiImpl extends UserApi {
     String? token = await localstorage.getToken();
     try {
       final response = await dio.get(
-        '${dotenv.get('BACKEND_URL')}/sellscriphistory',
+        '${dotenv.get('BACKEND_URL')}/sell-scrip-history',
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
       if (response.statusCode == 200) {
@@ -225,7 +225,7 @@ class UserApiImpl extends UserApi {
 
     try {
       final response = await dio.get(
-        '${dotenv.get('BACKEND_URL')}/aboutUser',
+        '${dotenv.get('BACKEND_URL')}/about-user',
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
       print(response.data);
@@ -263,7 +263,7 @@ class UserApiImpl extends UserApi {
 
     try {
       final response = await dio.get(
-        '${dotenv.get('BACKEND_URL')}/aboutApp',
+        '${dotenv.get('BACKEND_URL')}/about-app',
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
       print(response);
@@ -294,7 +294,7 @@ class UserApiImpl extends UserApi {
         if (image != null) 'image': await MultipartFile.fromFile(image.path),
       });
       final response = await dio.post(
-        '${dotenv.get('BACKEND_URL')}/postUserData',
+        '${dotenv.get('BACKEND_URL')}/post-user-data',
         data: formData,
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );

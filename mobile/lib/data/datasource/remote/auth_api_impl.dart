@@ -14,7 +14,7 @@ class AuthApiImpl extends AuthApi {
       Dio dio = Dio();
       final url = dotenv.get('BACKEND_URL');
       final response = await dio.post(
-        '$url/signin',
+        '$url/auth/sign-in',
         data: {'email': email, 'password': password},
       );
       debugPrint('-------${response.data}');
@@ -37,7 +37,7 @@ class AuthApiImpl extends AuthApi {
       Dio dio = Dio();
       final url = dotenv.get('BACKEND_URL');
       final response = await dio.post(
-        '$url/signup',
+        '$url/auth/sign-up',
         data: {'name': name, 'email': email, 'password': password},
         options: Options(),
       );
@@ -65,7 +65,7 @@ class AuthApiImpl extends AuthApi {
       Dio dio = Dio();
       String backendUrl = dotenv.get('BACKEND_URL');
       final response = await dio.post(
-        '$backendUrl/googlesignin',
+        '$backendUrl/auth/google-sign-in',
         data: {
           'name': user.displayName,
           'email': user.email,
@@ -74,6 +74,7 @@ class AuthApiImpl extends AuthApi {
           'idToken': user.authentication.idToken,
         },
       );
+      debugPrint(response.toString());
       if (response.statusCode == 200) {
         final localstorage = s1<Localstorage>();
         print(response.data);
