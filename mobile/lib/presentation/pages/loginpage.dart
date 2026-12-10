@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:portfolioapp/core/di/injection_container.dart';
@@ -15,6 +16,7 @@ import 'package:portfolioapp/presentation/pages/signup.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:portfolioapp/presentation/widget/widgets.dart';
+import 'package:local_auth/local_auth.dart';
 
 class Loginpage extends StatefulWidget {
   const Loginpage({super.key});
@@ -27,7 +29,7 @@ class _LoginpageState extends State<Loginpage> {
   TextEditingController email = TextEditingController();
   TextEditingController password = TextEditingController();
   bool isobscured = true;
-
+  bool isAuthenticated = false;
   // ---------------------------------------------------------------------
   // Existing email / password sign-in flow: logic UNCHANGED
   // ---------------------------------------------------------------------
@@ -64,9 +66,6 @@ class _LoginpageState extends State<Loginpage> {
     }
   }
 
-  // ---------------------------------------------------------------------
-  // Existing Google sign-in flow: logic UNCHANGED
-  // ---------------------------------------------------------------------
   Future<void> _googleSignIn(BuildContext context) async {
     // context.read<LoginBloc>().add(DoLogin());
     final authRepository = s1<AuthRepository>();
@@ -124,6 +123,21 @@ class _LoginpageState extends State<Loginpage> {
   }
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  Future biometricLogin() async {
+    final LocalAuthentication auth = LocalAuthentication();
+    final isSupport = await auth.isDeviceSupported();
+    if (isSupport) {
+      isAuthenticated = await auth.authenticate(
+        localizedReason: 'Scan your fingerprint to continue',
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocConsumer<LoginBloc, LoginState>(
@@ -151,12 +165,10 @@ class _LoginpageState extends State<Loginpage> {
           final topInset = MediaQuery.of(context).padding.top;
           final heroHeight = topInset + 230;
           const overlap = 56.0;
-
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Stack(
               children: [
-                // ---------------- Gradient hero ----------------
                 Container(
                   height: heroHeight,
                   width: double.infinity,
@@ -314,6 +326,23 @@ class _LoginpageState extends State<Loginpage> {
                                     ),
                                   ),
                                 ],
+                              ),
+                              const SizedBox(height: 18),
+                              IconButton(
+                                onPressed: () async {
+                                  await biometricLogin();
+                                  if (context.mounted) {
+                                    if (isAuthenticated) {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => Homepage(),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                },
+                                icon: Icon(Icons.fingerprint),
                               ),
                               const SizedBox(height: 18),
                               OutlinedButton(
